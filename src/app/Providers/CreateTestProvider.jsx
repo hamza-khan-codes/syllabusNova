@@ -57,7 +57,7 @@ export default function CreateTestProvider({ children }) {
 
     }, [test, dispatch])
 
-    console.log("New CreateTest Data laja:", test)
+    console.log("New CreateTest Data :", test)
 
     return <Outlet />
 
