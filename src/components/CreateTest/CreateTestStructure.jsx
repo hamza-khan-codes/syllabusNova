@@ -24,6 +24,7 @@ import { updateTestController } from "@/controllers/Create Test/createTestContro
 import Toaster from "../ui/sonner";
 import { toast } from "sonner";
 import getInsertNewItemInArray from "@/utils/getInsertNewItemInArray";
+import getRemoveItemInArray from "@/utils/getRemoveItemInArray";
 
 /* =========================================================
    ZOD SCHEMA
@@ -135,7 +136,6 @@ const structureSchema = z
 
 export default function CreateTestStructure({
   defaultValues,
-  onBack,
   onContinue,
 }) {
   const dispatch = useDispatch()
@@ -340,6 +340,42 @@ export default function CreateTestStructure({
       });
     }
   };
+
+  // On back
+
+  const onBack = async () => {
+    let toastId
+    try {
+      
+      const onBackObj = {
+        workflow: {
+          ...createTest.workflow,
+          completed: getRemoveItemInArray(createTest.workflow.completed,
+            WORKFLOW_CREATETEST_STEPS.steps[0].step)
+          ,
+          previousStep: WORKFLOW_CREATETEST_STEPS.steps[1].step,
+          visited: getInsertNewItemInArray(createTest.workflow.visited,
+            WORKFLOW_CREATETEST_STEPS.steps[1].step)
+          ,
+          currentStep: WORKFLOW_CREATETEST_STEPS.steps[1].step,
+          nextStep: WORKFLOW_CREATETEST_STEPS.steps[2].step,
+        }
+      }
+      toastId = toast.loading("Updating test...");
+      await updateTestController(testId, onBackObj)
+      toast.success("Updated successfully!", {
+        id: toastId,
+      });
+      dispatch(setCurrentStep(WORKFLOW_CREATETEST_STEPS.steps[1].step));
+      dispatch(completeStep(WORKFLOW_CREATETEST_STEPS.steps[0].step));
+      navigate(ROUTES.CREATETEST + "/" + testId + "/" + ROUTES.TESTINFO);
+    } catch (error) {
+      console.error(error);
+      toast.error("Error ! " + error, {
+        id: toastId,
+      });
+    }
+  }
 
   /* =========================================================
      ADD SECTION

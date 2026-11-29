@@ -21,6 +21,7 @@ import {
 
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/constant/routes";
+import getExploreQuizzes from "@/controllers/getExploreQuizzes";
 
 export default function ExploreHome() {
   const navigate = useNavigate();
@@ -66,7 +67,7 @@ export default function ExploreHome() {
       try {
         setLoading(true);
 
-        const response = await getQuizzesMetaDataController();
+        const response = await getExploreQuizzes()
 
         setQuizzes(response || []);
       } catch (error) {

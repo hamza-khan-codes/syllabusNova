@@ -230,6 +230,18 @@ export const getAllQuestionsFromAllTests = async () => {
   }));
 };
 
+export const getCustomDataAll = async (query) => {
+  if (!query) return console.error("Query is required in getCustomDataAll")
+  const querySnapshot = await getDocs(query);
+
+  const data = querySnapshot.docs.map((doc) => ({
+    ID: doc.id,
+    DATA: doc.data(),
+  }));
+
+  return data;
+}
+
 
 
 
